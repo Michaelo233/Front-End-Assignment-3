@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Escape the Dark Forest</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1 id="game_header"></h1>
+</header>
+
+<main>
+    <section id="story-container" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="visually-hidden">Interactive Story
+        </h2>
+        <p id="story-text"></p>
+
+        <!-- Choices area -->
+        <div id="choices" role="group" aria-label="Story Choices"></div>
+
+        <nav id="controls" aria-label="Game Controls">
+            <button id="next-btn" style="display:none;">Next</button>
+            <button id="restart-btn" style="display:none;">Restart
+            </button>
+        </nav>
+    </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
