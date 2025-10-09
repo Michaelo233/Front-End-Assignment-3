@@ -101,5 +101,40 @@ const story = {
   strangerSighting: {
     text: "Ahead, you see a tent with a stranger cooking a meal.",
     nextState: "strangerChoice"
+  },
+
+    // Third and final stage of the game.
+  strangerChoice: {
+    text: "Do you walk up to the stranger and ask for help or " +
+    "directions?",
+    choices: [
+      { text: "Yes", nextState: "trustStranger" },
+      { text: "No", nextState: "hungerEnd" }
+    ]
+  },
+  hungerEnd: {
+    text: "You wander alone and die of hunger. Game Over.",
+    isEnd: true
+  },
+  trustStranger: {
+    text: "The stranger says: 'You must be very brave to approach me " +
+    "after the river spirits warning (laughs).' Do you trust this path?",
+    choices: [
+      { text: "Yes", nextState: "winEnd" },
+      { text: "No", nextState: "lostEnd" }
+    ]
+  },
+  lostEnd: {
+    text: "The stranger laughs, and you continue the journey yourself.",
+    nextState: "lostEnd2"
+},
+  lostEnd2: {
+    text: "Opps! you get lost again. The spirits claim you. Game Over.",
+    isEnd: true
+  },
+  winEnd: {
+    text: "The stranger leads you to the end of the forest. You won! 🎉",
+    isEnd: true
   }
-}
+};
+
