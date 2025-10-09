@@ -138,3 +138,26 @@ const story = {
   }
 };
 
+// Renders story text and choices
+function renderStory() {
+  const state = story[currentState];
+  storyText.textContent = state.text;
+  choicesDiv.innerHTML = "";
+  nextBtn.style.display = "none";
+  restartBtn.style.display = "none";
+
+  if (state.isEnd) {
+    // Show restart option if it's an end state
+    restartBtn.style.display = "inline-block";
+    console.log("Game ended. Restart available.");
+  } else if (state.choices) {
+    // Show choice buttons
+    state.choices.forEach(choice => addChoiceButton(choice.text, choice.nextState));
+    console.log("Displaying choices:", state.choices.map(c => c.text));
+  } else if (state.nextState) {
+    // Show next button for continuation
+    nextBtn.style.display = "inline-block";
+    waitingNext = true;
+    console.log("Next step ready:", state.nextState);
+  }
+}
