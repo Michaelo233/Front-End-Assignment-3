@@ -23,8 +23,10 @@ let waitingNext = false;
 /* Second path is to define an array for arranging the story step by step
 depending on how i want it arranged. */
 const story = {
+    // first stage of the game story.
   start: {
-    text: "You wake up in the middle of nowhere, surrounded by dark trees. You want to find your way to safety.",
+    text: "You wake up in the middle of nowhere, surrounded by dark "
+    + "trees. You want to find your way to safety.",
     nextState: "glowingPath"
   },
   glowingPath: {
@@ -35,11 +37,13 @@ const story = {
     ]
   },
   stoneGate: {
-    text: "You follow the glowing path and find a stone gate. A voice whispers in the void, offering to help you.",
+    text: "You follow the glowing path and find a stone gate. A voice "
+    + "whispers in the void, offering to help you.",
     nextState: "stoneGateChoice"
   },
   stoneGateChoice: {
-    text: "Do you want to open the gate or listen to the voice? (Yes to open the gate, No to listen to the voice)",
+    text: "Do you want to open the gate or listen to the voice? (Yes to"
+    + " open the gate, No to listen to the voice)",
     choices: [
       { text: "Yes", nextState: "riverStart" },
       { text: "No", nextState: "voidEnd" }
@@ -52,4 +56,50 @@ const story = {
   voidEnd: {
     text: "You followed the voice, oops! it's an endless void. Game Over.",
     isEnd: true
-  },}
+  },
+
+  // second stage of the story array.
+  riverStart: {
+    text: "After opening the gate, you see a beautiful blue river, clear"
+    + " yet with no life in it.",
+    nextState: "riverChoice"
+  },
+  riverChoice: {
+    text: "Do you try swimming across the river?",
+    choices: [
+      { text: "Yes", nextState: "riverSpirits" },
+      { text: "No", nextState: "boatCrossing" }
+    ]
+  },
+  riverSpirits: {
+    text: "In mid-swim, spirits rise from the water.",
+    nextState: "riverSpiritsChoice"
+  },
+  riverSpiritsChoice: {
+    text: "Do you run away or follow the spirits?",
+    choices: [
+      { text: "Yes (run)", nextState: "drownEnd" },
+      { text: "No (follow)", nextState: "hostEnd" }
+    ]
+  },
+  drownEnd: {
+    text: "Opps, this is a river of no going back.River pulls you under."
+    + " Game Over.",
+    isEnd: true
+  },
+  hostEnd: {
+    text: "You follow the spirits. Unfortunately, they are lost souls of"
+    + " past crossers needing a host. You become one. Game Over.",
+    isEnd: true
+  },
+  boatCrossing: {
+    text: "You walk along the shore and find an old boat. You cross " +
+    "safely. The spirits narrates what would have happened depending on"
+    +"decisions and warns you about other spirits",
+    nextState: "strangerSighting"
+  },
+  strangerSighting: {
+    text: "Ahead, you see a tent with a stranger cooking a meal.",
+    nextState: "strangerChoice"
+  }
+}
