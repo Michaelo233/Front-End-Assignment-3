@@ -161,3 +161,32 @@ function renderStory() {
     console.log("Next step ready:", state.nextState);
   }
 }
+
+// Create choice buttons dynamically
+function addChoiceButton(text, nextState) {
+  const btn = document.createElement("button");
+  btn.textContent = text;
+  btn.addEventListener("click", () => {
+    currentState = nextState;
+    renderStory();
+  });
+  choicesDiv.appendChild(btn);
+}
+
+// Next button event
+nextBtn.addEventListener("click", () => {
+  if (!waitingNext) return;
+  waitingNext = false;
+  currentState = story[currentState].nextState;
+  renderStory();
+});
+
+// Restart button event
+restartBtn.addEventListener("click", () => {
+  console.log("Restarting game...");
+  currentState = "start";
+  renderStory();
+});
+
+// Start the story
+renderStory();
