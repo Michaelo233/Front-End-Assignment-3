@@ -7,21 +7,27 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header>
+<header>
     <h1 id="game_header"></h1>
-  </header>
+</header>
 
-  <main>
-    <div id="story-container">
-      <p id="story-text"></p>
-      <div id="choices"></div>
-      <div id="controls">
-        <button id="next-btn" style="display:none;">Next</button>
-        <button id="restart-btn" style="display:none;">Restart</button>
-      </div>
-    </div>
-  </main>
+<main>
+    <section id="story-container" aria-labelledby="story-heading">
+        <h2 id="story-heading" class="visually-hidden">Interactive Story
+        </h2>
+        <p id="story-text"></p>
 
-  <script src="script.js"></script>
+        <!-- Choices area -->
+        <div id="choices" role="group" aria-label="Story Choices"></div>
+
+        <nav id="controls" aria-label="Game Controls">
+            <button id="next-btn" style="display:none;">Next</button>
+            <button id="restart-btn" style="display:none;">Restart
+            </button>
+        </nav>
+    </section>
+</main>
+
+<script src="script.js"></script>
 </body>
 </html>
